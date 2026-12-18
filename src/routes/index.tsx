@@ -25,11 +25,12 @@ function Header() {
         <nav className="hidden md:flex items-center gap-8 text-sm font-medium">
           <a href="#hero" className="text-white hover:text-[#D4AF37] transition-colors">الرئيسية</a>
           <a href="#architecture" className="text-[#94A3B8] hover:text-white transition-colors">العمارة الدلالية</a>
-          <a href="#calculator" className="text-[#94A3B8] hover:text-white transition-colors">حاسبة ROI</a>
-          <a href="#agent" className="text-[#94A3B8] hover:text-white transition-colors">الوكيل السيادي</a>
+          <a href="#gate-demo" className="text-[#94A3B8] hover:text-white transition-colors">تجربة البوابة</a>
+          <a href="#calculator" className="text-[#94A3B8] hover:text-white transition-colors">تقدير خط الأساس</a>
+          <a href="#agent" className="text-[#94A3B8] hover:text-white transition-colors">محادثة توضيحية</a>
           <a href="/social-dashboard" className="flex items-center gap-1.5 text-[#94A3B8] hover:text-[#D4AF37] transition-colors">
             <i className="fa-brands fa-buffer text-xs" />
-            لوحة السوشيال
+            لوحة التواصل التجريبية
           </a>
         </nav>
 
@@ -37,7 +38,7 @@ function Header() {
           href="#contact"
           className="px-5 py-2.5 bg-[#D4AF37] hover:bg-[#AA8C2C] text-[#0B0F19] font-semibold rounded-lg text-sm transition-all duration-300 shadow-lg shadow-amber-500/10 hover:shadow-amber-500/20"
         >
-          اطلب استشارة سيادية
+          تواصل بشأن المشروع
         </a>
       </div>
     </header>
@@ -59,12 +60,15 @@ function HeroSection() {
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight">
-              السيادة المعرفية والذكاء <br />
-              <span className="gold-gradient-text">الاصطناعي التخصصي</span>
+              معمارية القافلة <br />
+              <span className="gold-gradient-text">لتوثيق الأصول وسياق الوكلاء</span>
             </h1>
 
             <p className="text-lg text-[#94A3B8] max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-              القافلة طبقة تنظيمية تساعد الفرق على تتبع مصادر المعرفة، تمرير metadata بدل نسخ السياق كاملًا، ومراجعة الكود المولّد داخل غرفة رملية قبل اعتماده. كل نتيجة تُراجع بحسب مصدرها وحالتها قبل تحويلها إلى أصل قابل لإعادة الاستخدام.
+              القافلة مشروع تجريبي يوثّق تنظيم الأصول ومصادر المعرفة وسياق الوكلاء. تعرض هذه الصفحة المفاهيم وحالة التنفيذ كما تظهر في مستودعات المشروع، ولا تمثل خدمة تشغيلية مكتملة.
+            </p>
+            <p className="text-sm text-[#94A3B8]">
+              إعداد العمارة والتوثيق: المهندس وسام حاج محمد (Wissam Hajj Mohammad).
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
@@ -80,18 +84,18 @@ function HeroSection() {
                 className="w-full sm:w-auto px-8 py-4 bg-[#161D30] hover:bg-[#1E2943] text-white font-semibold rounded-lg border border-[#1E2943] transition-all text-center flex items-center justify-center gap-2"
               >
                 <i className="fa-solid fa-comments" />
-                دردش مع الوكيل السيادي
+                شاهد المحاكاة المحلية
               </a>
             </div>
 
             <div className="grid grid-cols-3 gap-6 pt-8 border-t border-[#1E2943]/50 max-w-lg mx-auto lg:mx-0">
               <div>
-                <span className="block text-3xl font-bold text-white">01</span>
-                <span className="text-xs text-[#94A3B8]">موصل تجريبي قابل للتوثيق</span>
+                <span className="block text-3xl font-bold text-white">/health</span>
+                <span className="text-xs text-[#94A3B8]">نقطة صحة في خدمة FastAPI</span>
               </div>
               <div>
-                <span className="block text-3xl font-bold text-white">RO</span>
-                <span className="text-xs text-[#94A3B8]">قراءة فقط افتراضيًا</span>
+                <span className="block text-3xl font-bold text-white">DRY</span>
+                <span className="text-xs text-[#94A3B8]">بوابة تحقق محلية تجريبية</span>
               </div>
               <div>
                 <span className="block text-3xl font-bold text-white">SHA</span>
@@ -108,10 +112,10 @@ function HeroSection() {
 
                 <div className="flex items-center justify-between border-b border-[#1E2943] pb-4 relative z-10">
                   <div className="flex items-center gap-2">
-                    <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-                    <span className="text-xs font-semibold tracking-wider text-[#D4AF37]">AL-QAFILA MASTER AGENT</span>
+                    <div className="w-2.5 h-2.5 rounded-full bg-[#D4AF37]" />
+                    <span className="text-xs font-semibold tracking-wider text-[#D4AF37]">AL-QAFILA CONCEPT</span>
                   </div>
-                  <span className="text-[10px] text-[#94A3B8]">ACTIVE SECURE LAYER</span>
+                  <span className="text-[10px] text-[#94A3B8]">STATIC DEMO UI</span>
                 </div>
 
                 <div className="my-auto flex flex-col items-center justify-center relative z-10 space-y-4">
@@ -123,14 +127,14 @@ function HeroSection() {
                     </div>
                   </div>
                   <div className="text-center">
-                    <span className="block text-sm font-bold tracking-widest text-white">PROCESSED BY GEMINI</span>
-                    <span className="text-[10px] text-[#94A3B8]">Metadata + Provenance + Sandbox</span>
+                    <span className="block text-sm font-bold tracking-widest text-white">AL-QAFILA DEMO</span>
+                    <span className="text-[10px] text-[#94A3B8]">عرض مفاهيمي — لا توجد خدمة متصلة</span>
                   </div>
                 </div>
 
                 <div className="border-t border-[#1E2943] pt-4 text-[10px] text-[#94A3B8] flex justify-between relative z-10">
-                  <span>SYSTEM STATUS: STABLE</span>
-                  <span>MODE: DRY-RUN / READ-ONLY</span>
+                  <span>STATUS: STATIC DEMO</span>
+                  <span>MODE: LOCAL UI</span>
                 </div>
               </div>
             </div>
@@ -145,25 +149,25 @@ function HeroSection() {
 function ArchitectureSection() {
   const protocols = [
     {
-      icon: 'fa-diagram-project',
-      title: 'سجل الأصول وProvenance',
-      status: 'مواصفة قابلة للمراجعة',
-      desc: 'يربط كل نص أو كود أو وسيط بمصدره وإصداره وبصمته وحقوقه وحالة إعادة استخدامه، مع فصل المصدر الأصلي عن الملخص والاستنتاج.',
+      icon: 'fa-shield-halved',
+      title: 'بوابة حوكمة الأحداث',
+      status: 'تجربة محلية قابلة للاختبار',
+      desc: 'تتحقق من مخطط الحدث والمصدر وحقول provenance والبصمات، وتحجز المدخلات غير المطابقة في وضع dry-run محلي.',
       source: 'https://github.com/wissamblue69-dotcom/qafila-systems-architecture',
     },
     {
-      icon: 'fa-box-open',
-      title: 'غرفة الرمل متعددة الوكلاء',
-      status: 'نمط تجريبي',
-      desc: 'يبني وكيل الكود داخل بيئة معزولة، ثم يراجعه وكيل آخر ويختبره قبل مرور artifact عبر بوابة اعتماد. لا يحدث تنفيذ على البيئة العادية تلقائيًا.',
+      icon: 'fa-server',
+      title: 'خدمة AlQFILA',
+      status: 'MVP محلي قيد الربط',
+      desc: 'تضيف هذه التجربة نقطة FastAPI لتقييم دفعات أحداث عبر البوابة عند تهيئة QAFILA_GATE_ROOT. لا تخزّن الأحداث ولا تنفذ كتابة أو اتصالًا خارجيًا.',
       source: 'https://github.com/wissamblue69-dotcom/AlQFILA',
     },
     {
-      icon: 'fa-shield-halved',
-      title: 'MCP محلي بحدود واضحة',
-      status: 'قراءة فقط / قيد الاختبار',
-      desc: 'يوفر عقدًا محليًا محدود النطاق لقراءة metadata والملفات المسموح بها، مع رفض افتراضي للكتابة والتنفيذ والاتصال الخارجي.',
-      source: 'https://github.com/wissamblue69-dotcom/AlQFILA',
+      icon: 'fa-window-maximize',
+      title: 'واجهة القافلة',
+      status: 'نموذج عرض',
+      desc: 'تتضمن تقديرًا محليًا لخط أساس الوقت، وردودًا توضيحية ثابتة، ولوحة اجتماعية تجريبية. لا يوجد اتصال فعلي بنموذج ذكاء اصطناعي أو بمنصات التواصل.',
+      source: 'https://github.com/wissamblue69-dotcom/alqafila',
     },
   ]
 
@@ -194,6 +198,172 @@ function ArchitectureSection() {
               <a href={p.source} target="_blank" rel="noreferrer" className="inline-flex mt-5 text-xs text-[#D4AF37] hover:text-white">فتح مصدر GitHub ↗</a>
             </div>
           ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+// ─── Local decision-gate demo ───────────────────────────────────────────────────
+type GateDemoExample = {
+  fixture_id: string
+  operation: string
+  event: Record<string, unknown>
+}
+
+type GateDemoDecision = {
+  fixture_id: string
+  status: 'allow' | 'hold'
+  hold_reason: string | null
+  payload_hash: string | null
+  receipt_hash: string
+  policy_version: string
+  message: string | null
+}
+
+function GateDemoSection() {
+  const [eventDraft, setEventDraft] = useState('')
+  const [isLoading, setIsLoading] = useState(false)
+  const [error, setError] = useState('')
+  const [decision, setDecision] = useState<GateDemoDecision | null>(null)
+  const [policyVersion, setPolicyVersion] = useState('')
+  const [networkEgress, setNetworkEgress] = useState('')
+
+  async function loadExample(kind: 'valid' | 'held') {
+    setIsLoading(true)
+    setError('')
+    setDecision(null)
+    try {
+      const response = await fetch('/api/v1/examples')
+      const body = await response.json()
+      if (!response.ok) throw new Error(body.detail || body.title || 'تعذر تحميل العينة.')
+      const example = body[kind] as GateDemoExample | undefined
+      if (!example?.event) throw new Error('استجابة العينات لا تطابق العقد المتوقع.')
+      setEventDraft(JSON.stringify(example, null, 2))
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'تعذر الاتصال بخدمة التجربة المحلية.')
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+  async function evaluateEvent() {
+    setError('')
+    setDecision(null)
+    let parsed: Record<string, unknown>
+    try {
+      const value: unknown = JSON.parse(eventDraft)
+      if (!value || typeof value !== 'object' || Array.isArray(value)) {
+        throw new Error('يجب أن يكون الإدخال كائن JSON.')
+      }
+      parsed = value as Record<string, unknown>
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'صيغة JSON غير صالحة.')
+      return
+    }
+
+    const candidate = parsed.event
+    const event = candidate && typeof candidate === 'object' && !Array.isArray(candidate)
+      ? candidate as Record<string, unknown>
+      : parsed
+    const fixtureId = typeof parsed.fixture_id === 'string'
+      ? parsed.fixture_id
+      : typeof event.event_id === 'string' ? event.event_id : 'interactive-event'
+    const operation = typeof parsed.operation === 'string' ? parsed.operation : 'validate'
+
+    setIsLoading(true)
+    try {
+      const response = await fetch('/api/v1/decision-batches', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ items: [{ fixture_id: fixtureId, event, operation }] }),
+      })
+      const body = await response.json()
+      if (!response.ok) throw new Error(body.detail || body.title || 'تعذر تقييم الحدث.')
+      const firstDecision = body.decisions?.[0] as GateDemoDecision | undefined
+      if (!firstDecision) throw new Error('لم تُرجع البوابة قرارًا للحدث.')
+      setDecision(firstDecision)
+      setPolicyVersion(body.policy_version)
+      setNetworkEgress(body.network_egress)
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'تعذر الاتصال بخدمة التجربة المحلية.')
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+  return (
+    <section id="gate-demo" className="py-24 bg-[#0B0F19] border-t border-[#1E2943]">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div className="text-center max-w-3xl mx-auto space-y-4">
+          <h2 className="text-xs font-bold tracking-widest text-[#D4AF37] uppercase">مسار MVP محلي</h2>
+          <h3 className="text-3xl sm:text-4xl font-black">من سجل الحدث إلى قرار البوابة</h3>
+          <p className="text-[#94A3B8] leading-relaxed">
+            حمّل fixture من مستودع المعمارية، أرسله إلى API، وشاهد قرار السياسة وسبب الحجب وإيصال التحقق. هذه بيئة dry-run محلية؛ لا تحفظ الأحداث ولا تنفذ عمليات كتابة.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="bg-[#161D30] rounded-xl border border-[#1E2943] p-6 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1E2943] pb-4">
+              <h4 className="font-bold text-white">مدخل الحدث</h4>
+              <div className="flex flex-wrap gap-2">
+                <button type="button" onClick={() => loadExample('valid')} disabled={isLoading} className="min-h-11 px-3 py-2 rounded-lg border border-[#D4AF37]/40 text-[#D4AF37] hover:bg-[#D4AF37]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] disabled:opacity-50">
+                  تحميل مثال صالح
+                </button>
+                <button type="button" onClick={() => loadExample('held')} disabled={isLoading} className="min-h-11 px-3 py-2 rounded-lg border border-[#1E2943] text-white hover:bg-[#1E2943] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] disabled:opacity-50">
+                  تحميل مثال يُحجز
+                </button>
+              </div>
+            </div>
+            <label htmlFor="gate-event-json" className="block text-sm text-[#CBD5E1]">كائن الحدث أو fixture بصيغة JSON</label>
+            <textarea
+              id="gate-event-json"
+              value={eventDraft}
+              onChange={(event) => setEventDraft(event.target.value)}
+              rows={15}
+              spellCheck={false}
+              dir="ltr"
+              aria-describedby="gate-event-help"
+              className="w-full rounded-lg border border-[#334155] bg-[#0B0F19] p-4 font-mono text-xs leading-6 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+              placeholder={'حمّل أحد الأمثلة من المستودع أو الصق JSON لحدث تجريبي.'}
+            />
+            <p id="gate-event-help" className="text-xs text-[#94A3B8]">لا تضع أسرارًا أو بيانات شخصية في هذا النموذج المحلي.</p>
+            {error && <p role="alert" className="rounded-lg border border-red-400/40 bg-red-950/30 p-3 text-sm text-red-200">{error}</p>}
+            <button type="button" onClick={evaluateEvent} disabled={isLoading || !eventDraft.trim()} className="min-h-11 w-full rounded-lg bg-[#D4AF37] px-5 py-3 font-bold text-[#0B0F19] hover:bg-[#AA8C2C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:cursor-not-allowed disabled:opacity-50">
+              {isLoading ? 'جارٍ التحقق...' : 'أرسل إلى بوابة القرار'}
+            </button>
+          </div>
+
+          <div className="bg-[#161D30] rounded-xl border border-[#1E2943] p-6 space-y-5" aria-live="polite">
+            <div className="flex items-center justify-between border-b border-[#1E2943] pb-4">
+              <h4 className="font-bold text-white">نتيجة API والبوابة</h4>
+              <span className="rounded border border-[#1E2943] px-2 py-1 font-mono text-[10px] text-[#CBD5E1]">POST /api/v1/decision-batches</span>
+            </div>
+            {!decision ? (
+              <div className="rounded-lg border border-dashed border-[#334155] p-8 text-center text-sm leading-7 text-[#94A3B8]">
+                ستظهر هنا نتيجة البوابة بعد إرسال حدث. نتيجة `hold` استجابة سياسة متوقعة، وليست فشلًا في اتصال API.
+              </div>
+            ) : (
+              <div className="space-y-4">
+                <div className={`rounded-lg border p-4 ${decision.status === 'allow' ? 'border-emerald-500/40 bg-emerald-950/30' : 'border-amber-500/40 bg-amber-950/30'}`}>
+                  <p className="text-xs text-[#CBD5E1]">قرار السياسة</p>
+                  <p className={`mt-1 text-2xl font-black ${decision.status === 'allow' ? 'text-emerald-300' : 'text-amber-200'}`}>
+                    {decision.status === 'allow' ? 'مقبول — allow' : 'محجوز — hold'}
+                  </p>
+                  {decision.hold_reason && <p className="mt-2 text-sm text-white">{decision.hold_reason}: {decision.message}</p>}
+                </div>
+                <dl className="space-y-3 text-xs">
+                  <div><dt className="text-[#94A3B8]">المعرّف</dt><dd dir="ltr" className="mt-1 break-all font-mono text-white">{decision.fixture_id}</dd></div>
+                  <div><dt className="text-[#94A3B8]">نسخة السياسة / الخروج الشبكي</dt><dd dir="ltr" className="mt-1 font-mono text-white">{policyVersion} / {networkEgress}</dd></div>
+                  <div><dt className="text-[#94A3B8]">بصمة الإيصال</dt><dd dir="ltr" className="mt-1 break-all font-mono text-white">{decision.receipt_hash}</dd></div>
+                </dl>
+              </div>
+            )}
+            <p className="border-t border-[#1E2943] pt-4 text-xs leading-6 text-[#94A3B8]">
+              وضع التجربة لا يكتب إلى قاعدة بيانات أو منصة خارجية. نجاح هذا المسار يثبت هذا المثال فقط، ولا يثبت الجاهزية الإنتاجية أو أداءً تجاريًا.
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -235,8 +405,8 @@ function CalculatorSection() {
           <div className="lg:col-span-7 bg-[#0B0F19] p-8 rounded-xl border border-[#1E2943] shadow-2xl space-y-6 relative overflow-hidden">
             <div className="absolute top-0 left-0 w-1 h-full bg-[#D4AF37]" />
             <div className="flex items-center justify-between border-b border-[#1E2943] pb-4">
-              <h4 className="font-bold text-lg text-white">حاسبة العائد الاستثماري (calculate_roi)</h4>
-              <span className="text-[10px] text-[#D4AF37] px-2 py-0.5 rounded bg-[#D4AF37]/10 font-mono">B2B ENGINE v1.1</span>
+              <h4 className="font-bold text-lg text-white">تقدير خط أساس الوقت</h4>
+              <span className="text-[10px] text-[#D4AF37] px-2 py-0.5 rounded bg-[#D4AF37]/10 font-mono">تقدير توضيحي</span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -261,16 +431,16 @@ function CalculatorSection() {
             <div className="bg-[#161D30] p-6 rounded-lg border border-[#1E2943] space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
                 <div className="p-3 bg-[#0B0F19] rounded-lg border border-[#1E2943]">
-                  <span className="block text-xs text-[#94A3B8]">ساعات مستردة شهرياً</span>
-                  <span className="text-xl font-bold text-[#D4AF37]">{hoursSaved} ساعة</span>
+                  <span className="block text-xs text-[#94A3B8]">ساعات هدر مقدرة شهرياً</span>
+                  <span className="text-xl font-bold text-[#D4AF37]">{baselineHours.toLocaleString()} ساعة</span>
                 </div>
                 <div className="p-3 bg-[#0B0F19] rounded-lg border border-[#1E2943]">
                   <span className="block text-xs text-[#94A3B8]">قيمة وقت مهدور تقديرية / شهر</span>
                   <span className="text-xl font-bold text-emerald-500">${baselineValue.toLocaleString()}</span>
                 </div>
                 <div className="p-3 bg-[#0B0F19] rounded-lg border border-[#1E2943]">
-                  <span className="block text-xs text-[#94A3B8]">خط أساس الساعات / شهر</span>
-                  <span className="text-xl font-bold text-blue-400">{baselineHours.toLocaleString()}</span>
+                  <span className="block text-xs text-[#94A3B8]">تكلفة ساعة الفريق المقدرة</span>
+                  <span className="text-xl font-bold text-blue-400">${hourRate.toLocaleString(undefined, { maximumFractionDigits: 2 })}</span>
                 </div>
               </div>
               <div className="pt-4 border-t border-[#1E2943]/50 text-xs text-[#94A3B8] text-center">
@@ -322,7 +492,7 @@ function AgentSection() {
       return 'التكلفة لا تُستنتج من هذه المحاكاة. نحدد نطاق Pilot ومخرجاته ثم نرسل عرضًا يراجعه الطرفان قبل أي التزام.'
     if (text.includes('دمشق') || text.includes('البحصة'))
       return 'يمكن مناقشة بيئة التشغيل المحلية أو السحابية بعد تحديد المتطلبات والامتثال والبيانات. لا نفترض جاهزية أو توافقًا كاملًا قبل الفحص.'
-    return 'أستطيع تسجيل هذا كاحتياج أولي، ثم نحدد المصدر والبيانات ونطاق التجربة. لا تُرسل معلومات سرية هنا؛ استخدم نموذج التواصل لطلب مراجعة أولية.'
+    return 'يمكن صياغة هذا كاحتياج أولي ضمن هذا العرض، ثم تحديد المصدر والبيانات ونطاق التجربة. لا تُرسل معلومات سرية هنا؛ استخدم نموذج التواصل لطلب مراجعة أولية.'
   }
 
   const sendMessage = (text?: string) => {
@@ -346,22 +516,22 @@ function AgentSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
           <h2 className="text-xs font-bold tracking-widest text-[#D4AF37] uppercase">مساعد تفاعلي تجريبي</h2>
-          <h3 className="text-3xl sm:text-4xl font-black">استشر وكيل المبيعات السيادي</h3>
+          <h3 className="text-3xl sm:text-4xl font-black">جرّب المحادثة التوضيحية</h3>
           <p className="text-[#94A3B8]">
-            اختبر طريقة تفكير واستدلال الوكيل المخصص للقافلة بنفسك. اختر موضوعاً أو اسأله مباشرة لترى كيف يتعامل مع المشاكل التقنية والمعرفية.
+            هذه محاكاة محلية بردود محددة مسبقًا. لا تستخدم نموذجًا متصلًا ولا تحفظ المحادثة أو ترسلها إلى خدمة خارجية.
           </p>
         </div>
 
         <div className="max-w-4xl mx-auto bg-[#161D30] rounded-xl border border-[#1E2943] overflow-hidden shadow-2xl flex flex-col h-[500px]">
           <div className="bg-[#0B0F19] px-6 py-4 border-b border-[#1E2943] flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-3 h-3 rounded-full bg-emerald-500 animate-pulse" />
+              <div className="w-3 h-3 rounded-full bg-[#D4AF37]" />
               <div>
-                <span className="block text-sm font-bold text-white">الوكيل التجاري للقافلة (Sovereign Sales Agent)</span>
+                <span className="block text-sm font-bold text-white">محادثة توضيحية للقافلة</span>
                     <span className="text-[9px] text-[#D4AF37]">محاكاة توضيحية — ليست خدمة حية</span>
               </div>
             </div>
-            <span className="text-xs text-[#94A3B8] font-mono">SECURE LIVE SESSION</span>
+            <span className="text-xs text-[#94A3B8] font-mono">LOCAL DEMO — NO API</span>
           </div>
 
           <div ref={chatRef} className="flex-1 p-6 overflow-y-auto space-y-4 text-sm scrollbar-thin">
@@ -436,7 +606,7 @@ function ContactSection() {
     'client-name': '',
     'client-phone': '',
     'client-company': '',
-    'target-mod': 'SGP',
+    'target-mod': 'architecture',
     'client-note': '',
   })
 
@@ -451,7 +621,7 @@ function ContactSection() {
       const response = await fetch('/qafila-lead.html', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: encode({ 'form-name': 'qafila-lead', ...fields }),
+        body: encode({ 'form-name': 'qafila-lead', 'bot-field': '', ...fields }),
       })
       if (!response.ok) throw new Error('form submission failed')
       setSubmitted(true)
@@ -469,10 +639,10 @@ function ContactSection() {
     <section id="contact" className="py-24 bg-gradient-to-t from-[#0B0F19] to-[#161D30] border-t border-[#1E2943] relative">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center space-y-4 mb-12">
-          <h2 className="text-xs font-bold tracking-widest text-[#D4AF37] uppercase">بوابة حجز الاستشارات</h2>
-          <h3 className="text-3xl font-black">اطلب دراسة الجدوى التقنية (ROI Analysis)</h3>
+          <h2 className="text-xs font-bold tracking-widest text-[#D4AF37] uppercase">نموذج تواصل أولي</h2>
+          <h3 className="text-3xl font-black">صف احتياجك أو ملاحظتك عن المشروع</h3>
             <p className="text-[#94A3B8]">
-            أرسل وصفًا عامًا للاحتياج فقط. سنقترح نطاق Pilot ومخرجاته وحدود البيانات المطلوبة؛ لا ترسل أسرارًا أو مفاتيح أو بيانات شخصية حساسة في هذا النموذج.
+            أرسل وصفًا عامًا لطلب مراجعة أولية. تعتمد متابعة الطلب على إعدادات النموذج؛ لا ترسل أسرارًا أو مفاتيح وصول أو بيانات حساسة.
           </p>
         </div>
 
@@ -483,13 +653,13 @@ function ContactSection() {
                 <i className="fa-solid fa-circle-check" />
               </div>
               <div className="space-y-2">
-                  <h4 className="text-2xl font-black text-white">تم استلام طلبك للمراجعة</h4>
+                  <h4 className="text-2xl font-black text-white">استجاب نموذج التواصل لطلبك</h4>
                   <p className="text-[#94A3B8] max-w-md mx-auto">
-                  سيُراجع الفريق نطاق الاحتياج ووسيلة التواصل التي قدمتها. لا نعد بمدة استجابة محددة أو بنتيجة مالية قبل تحديد Pilot مناسب.
+                  قبل نظام النموذج الإرسال. تعتمد متابعة الطلب على إعدادات النشر وترتيبات صاحب المشروع.
                 </p>
               </div>
               <button
-                onClick={() => { setSubmitted(false); setSubmitError(''); setFields({ 'client-name': '', 'client-phone': '', 'client-company': '', 'target-mod': 'SGP', 'client-note': '' }) }}
+                onClick={() => { setSubmitted(false); setSubmitError(''); setFields({ 'client-name': '', 'client-phone': '', 'client-company': '', 'target-mod': 'architecture', 'client-note': '' }) }}
                 className="px-6 py-2 bg-[#161D30] hover:bg-[#1E2943] border border-[#1E2943] text-white text-sm rounded-lg transition-all"
               >
                 تقديم طلب آخر
@@ -498,6 +668,7 @@ function ContactSection() {
           ) : (
             <form onSubmit={handleSubmit} className="space-y-6">
               <input type="hidden" name="form-name" value="qafila-lead" />
+              <input type="text" name="bot-field" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
@@ -533,17 +704,17 @@ function ContactSection() {
                     required
                     value={fields['client-company']}
                     onChange={handleChange}
-                    placeholder="مثال: مشفى خاص / شركة برمجيات بالبحصة"
+                    placeholder="مثال: شركة برمجيات أو مؤسسة تعليمية"
                     className={inputClass}
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="block text-xs font-semibold text-[#94A3B8]">البروتوكول المرغوب اختباره</label>
+                  <label className="block text-xs font-semibold text-[#94A3B8]">مكوّن المشروع محل الاستفسار</label>
                   <select name="target-mod" value={fields['target-mod']} onChange={handleChange} className={inputClass}>
-                    <option value="SGP">بروتوكول الحوكمة الدلالية (منع الأخطاء)</option>
-                    <option value="FAP">بروتوكول المعايرة والمزامنة الترددية (الفني)</option>
-                    <option value="VML">بحيرة الذاكرة المتجهة (أرشفة وحفظ السيادة)</option>
-                    <option value="ALL">المنظومة الكاملة متكاملة</option>
+                    <option value="architecture">المعمارية وبوابة الحوكمة</option>
+                    <option value="runtime">خدمة FastAPI التأسيسية</option>
+                    <option value="web-demo">واجهة القافلة التجريبية</option>
+                    <option value="other">موضوع آخر</option>
                   </select>
                 </div>
               </div>
@@ -555,7 +726,7 @@ function ContactSection() {
                   rows={4}
                   value={fields['client-note']}
                   onChange={handleChange}
-                  placeholder="اكتب بضع كلمات عن طبيعة الأنظمة التي تريد أتمتتها أو تطويرها بالذكاء الاصطناعي..."
+                  placeholder="اكتب وصفًا عامًا لما تريد مراجعته أو مناقشته..."
                   className={inputClass}
                 />
               </div>
@@ -568,7 +739,7 @@ function ContactSection() {
                 className="w-full py-4 bg-[#D4AF37] hover:bg-[#AA8C2C] disabled:opacity-60 disabled:cursor-not-allowed text-[#0B0F19] font-bold rounded-lg transition-all shadow-lg shadow-amber-500/10 hover:shadow-amber-500/25 flex items-center justify-center gap-2"
               >
                 <i className={`fa-solid ${isSubmitting ? 'fa-spinner fa-spin' : 'fa-paper-plane'}`} />
-                {isSubmitting ? 'جارٍ إرسال الطلب...' : 'إرسال طلب Pilot للمراجعة'}
+                {isSubmitting ? 'جارٍ إرسال الطلب...' : 'إرسال طلب مراجعة أولية'}
               </button>
             </form>
           )}
@@ -610,6 +781,7 @@ function QafilaLanding() {
       <Header />
       <HeroSection />
       <ArchitectureSection />
+      <GateDemoSection />
       <CalculatorSection />
       <AgentSection />
       <ContactSection />

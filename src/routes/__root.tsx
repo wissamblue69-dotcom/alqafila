@@ -6,7 +6,28 @@ export const Route = createRootRoute({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { title: 'منظومة القافلة | السيادة الرقمية والذكاء الاصطناعي التخصصي' },
+      { title: 'القافلة | نموذج تجريبي لإدارة الأصول وسياق الوكلاء' },
+      {
+        name: 'description',
+        content:
+          'مشروع القافلة يوثّق نماذج لتنظيم الأصول ومصادر المعرفة وسياق الوكلاء. تعرّف على العمارة والمستودعات وحالة التنفيذ التجريبية.',
+      },
+      { name: 'author', content: 'وسام حاج محمد — Wissam Hajj Mohammad' },
+      { property: 'og:type', content: 'website' },
+      { property: 'og:title', content: 'القافلة | نموذج تجريبي لإدارة الأصول وسياق الوكلاء' },
+      {
+        property: 'og:description',
+        content:
+          'مشروع القافلة يوثّق نماذج لتنظيم الأصول ومصادر المعرفة وسياق الوكلاء. تعرّف على العمارة والمستودعات وحالة التنفيذ التجريبية.',
+      },
+      { property: 'og:site_name', content: 'القافلة | Al-Qafila' },
+      { name: 'twitter:card', content: 'summary' },
+      { name: 'twitter:title', content: 'القافلة | نموذج تجريبي لإدارة الأصول وسياق الوكلاء' },
+      {
+        name: 'twitter:description',
+        content:
+          'مشروع القافلة يوثّق نماذج لتنظيم الأصول ومصادر المعرفة وسياق الوكلاء. تعرّف على العمارة والمستودعات وحالة التنفيذ التجريبية.',
+      },
     ],
     links: [
       { rel: 'preconnect', href: 'https://fonts.googleapis.com' },

@@ -16,8 +16,8 @@
       "asset_id": "GH-RUNTIME-001",
       "title": "AlQFILA",
       "type": "execution_repository",
-      "status": "specified_and_skeleton",
-      "evidence_status": "source_read",
+      "status": "local_read_only_mvp_unpublished",
+      "evidence_status": "local_branch_checks_not_published",
       "source": "https://github.com/wissamblue69-dotcom/AlQFILA"
     },
     {

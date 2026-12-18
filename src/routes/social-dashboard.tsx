@@ -4,6 +4,13 @@ import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
 
 export const Route = createFileRoute('/social-dashboard')({
+  head: () => ({
+    meta: [
+      { title: 'لوحة التواصل التجريبية | القافلة' },
+      { name: 'description', content: 'واجهة ثابتة لتوضيح تصور لوحة التواصل؛ لا توجد حسابات أو واجهات API موصولة.' },
+      { name: 'robots', content: 'noindex, follow' },
+    ],
+  }),
   component: SocialDashboard,
 })
 
@@ -15,22 +22,15 @@ const PLATFORMS = [
 ]
 
 const SCHEDULED = [
-  { text: 'إطلاق حملة التوعية بالذكاء الاصطناعي', time: '2026-05-29 09:00', platforms: ['facebook', 'instagram'] },
-  { text: 'نشرة أسبوعية — مستجدات منظومة القافلة', time: '2026-05-29 14:00', platforms: ['telegram', 'x'] },
-  { text: 'عرض ترويجي: خصم 20% على خدمة SGP',      time: '2026-05-30 11:00', platforms: ['facebook', 'instagram', 'x'] },
-]
-
-const PERFORMANCE = [
-  { platform: 'فيسبوك',   icon: 'fa-facebook',  color: '#1877F2', views: '18.4K', likes: '1.2K' },
-  { platform: 'إنستغرام', icon: 'fa-instagram', color: '#E4405F', views: '24.1K', likes: '3.6K' },
-  { platform: 'تليغرام',  icon: 'fa-telegram',  color: '#26A5E4', views: '9.7K',  likes: '541'  },
-  { platform: 'منصة X',   icon: 'fa-x-twitter', color: '#FFFFFF', views: '31.2K', likes: '2.8K' },
+  { text: 'مثال توعوي: مصادر المعرفة وسياق الوكلاء', platforms: ['facebook', 'instagram'] },
+  { text: 'مثال تحريري: ملاحظات من مشروع القافلة', platforms: ['telegram', 'x'] },
+  { text: 'مثال تعريفي: عرض سجل الأصول', platforms: ['facebook', 'instagram', 'x'] },
 ]
 
 const BOT_STATUS = [
-  { label: 'Facebook Graph API', connected: true },
-  { label: 'Instagram Basic Display API', connected: true },
-  { label: 'Telegram Bot API', connected: true },
+  { label: 'Facebook API', connected: false },
+  { label: 'Instagram API', connected: false },
+  { label: 'Telegram Bot API', connected: false },
   { label: 'X (Twitter) API v2', connected: false },
 ]
 
@@ -107,6 +107,8 @@ export default function SocialDashboard() {
               {PLATFORMS.map((p) => (
                 <button
                   key={p.id}
+                  type="button"
+                  aria-pressed={selected.has(p.id)}
                   onClick={() => togglePlatform(p.id)}
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium transition-all ${
                     selected.has(p.id)
@@ -122,17 +124,18 @@ export default function SocialDashboard() {
 
             <div className="flex items-center gap-3 pt-1">
               <button
+                type="button"
                 onClick={handleSend}
                 disabled={!postText.trim() || selected.size === 0}
                 className="flex items-center gap-2 px-5 py-2.5 bg-[#D4AF37] hover:bg-[#AA8C2C] disabled:opacity-40 disabled:cursor-not-allowed text-[#0B0F19] font-bold rounded-lg text-sm transition-all"
               >
                 <i className="fa-solid fa-paper-plane" />
-                إرسال وتوزيع تلقائي
+                معاينة الإرسال — لا ينشر
               </button>
               {sent && (
                 <span className="flex items-center gap-1.5 text-xs text-emerald-400">
                   <i className="fa-solid fa-circle-check" />
-                  تم الإرسال بنجاح
+                  تمت معاينة الواجهة؛ لم يُرسل منشور
                 </span>
               )}
             </div>
@@ -157,7 +160,7 @@ export default function SocialDashboard() {
                     }`}
                   >
                     <span className={`w-1.5 h-1.5 rounded-full ${s.connected ? 'bg-emerald-400 animate-pulse' : 'bg-red-400'}`} />
-                    {s.connected ? 'متصل' : 'منفصل'}
+                    {s.connected ? 'متصل' : 'غير موصول'}
                   </span>
                 </div>
               ))}
@@ -166,9 +169,9 @@ export default function SocialDashboard() {
             <div className="mt-2 pt-3 border-t border-[#1E2943]">
               <div className="flex items-center gap-2 text-xs text-[#94A3B8]">
                 <i className="fa-brands fa-telegram text-[#26A5E4]" />
-                <span>بوت التليغرام: <span className="text-emerald-400 font-semibold">فعّال</span></span>
+                <span>بوت التليغرام: <span className="text-[#94A3B8] font-semibold">غير موصول</span></span>
               </div>
-              <p className="text-[10px] text-[#475569] mt-1">يمكنك إرسال الأوامر عبر @QafilaBot</p>
+              <p className="text-[10px] text-[#475569] mt-1">لا توجد حسابات تواصل أو بوتات موصولة في هذا النموذج.</p>
             </div>
           </div>
         </div>
@@ -182,7 +185,7 @@ export default function SocialDashboard() {
               <i className="fa-solid fa-calendar-days text-[#D4AF37]" />
               <h2 className="font-bold text-white">جدولة المحتوى</h2>
               <span className="mr-auto text-[10px] text-[#D4AF37] border border-[#D4AF37]/30 px-2 py-0.5 rounded-full">
-                {SCHEDULED.length} منشورات قادمة
+                أمثلة ثابتة — غير مجدولة
               </span>
             </div>
 
@@ -190,12 +193,7 @@ export default function SocialDashboard() {
               {SCHEDULED.map((item, i) => (
                 <div key={i} className="flex gap-3 p-3 bg-[#0B0F19] rounded-lg border border-[#1E2943] group hover:border-[#D4AF37]/20 transition-colors">
                   <div className="flex flex-col items-center justify-center w-10 shrink-0 bg-[#D4AF37]/10 rounded-lg text-center p-1.5">
-                    <span className="text-[10px] font-bold text-[#D4AF37] leading-tight">
-                      {item.time.split(' ')[0].split('-')[2]}
-                    </span>
-                    <span className="text-[9px] text-[#94A3B8]">
-                      {item.time.split(' ')[1]}
-                    </span>
+                    <span className="text-[9px] font-bold text-[#D4AF37] leading-tight">مثال</span>
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="text-xs text-white leading-snug line-clamp-2">{item.text}</p>
@@ -216,59 +214,11 @@ export default function SocialDashboard() {
             <div className="flex items-center gap-2 border-b border-[#1E2943] pb-3">
               <i className="fa-solid fa-chart-bar text-[#D4AF37]" />
               <h2 className="font-bold text-white">الأداء والتفاعل</h2>
-              <span className="mr-auto text-[10px] text-[#94A3B8]">آخر 30 يوماً</span>
+              <span className="mr-auto text-[10px] text-[#94A3B8]">لا توجد بيانات متصلة</span>
             </div>
 
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="text-[10px] text-[#94A3B8] uppercase tracking-wider">
-                    <th className="text-right pb-3 font-semibold">المنصة</th>
-                    <th className="text-center pb-3 font-semibold">المشاهدات</th>
-                    <th className="text-center pb-3 font-semibold">اللايكات</th>
-                    <th className="text-center pb-3 font-semibold">التفاعل</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#1E2943]">
-                  {PERFORMANCE.map((row) => {
-                    const viewNum = parseFloat(row.views)
-                    const likeNum = parseFloat(row.likes)
-                    const rate = ((likeNum / viewNum) * 100).toFixed(1)
-                    return (
-                      <tr key={row.platform} className="hover:bg-[#0B0F19]/50 transition-colors">
-                        <td className="py-3">
-                          <div className="flex items-center gap-2">
-                            <i className={`fa-brands ${row.icon} text-sm`} style={{ color: row.color }} />
-                            <span className="text-white text-xs font-medium">{row.platform}</span>
-                          </div>
-                        </td>
-                        <td className="py-3 text-center text-xs text-[#94A3B8]">{row.views}</td>
-                        <td className="py-3 text-center text-xs text-[#94A3B8]">{row.likes}</td>
-                        <td className="py-3 text-center">
-                          <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#D4AF37]/10 text-[#D4AF37] font-semibold">
-                            {rate}%
-                          </span>
-                        </td>
-                      </tr>
-                    )
-                  })}
-                </tbody>
-              </table>
-            </div>
-
-            <div className="pt-2 border-t border-[#1E2943] grid grid-cols-3 gap-3 text-center">
-              <div>
-                <span className="block text-base font-bold text-white">83.4K</span>
-                <span className="text-[10px] text-[#94A3B8]">إجمالي المشاهدات</span>
-              </div>
-              <div>
-                <span className="block text-base font-bold text-[#D4AF37]">8.1K</span>
-                <span className="text-[10px] text-[#94A3B8]">إجمالي اللايكات</span>
-              </div>
-              <div>
-                <span className="block text-base font-bold text-emerald-400">9.7%</span>
-                <span className="text-[10px] text-[#94A3B8]">متوسط التفاعل</span>
-              </div>
+            <div className="rounded-lg border border-dashed border-[#1E2943] p-8 text-center text-sm leading-relaxed text-[#94A3B8]">
+              لا تُعرض مشاهدات أو تفاعلات لأن هذه الصفحة نموذج واجهة بلا اتصال بمنصات خارجية.
             </div>
           </div>
         </div>

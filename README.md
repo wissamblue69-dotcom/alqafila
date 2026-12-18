@@ -1,34 +1,53 @@
-# منظومة القافلة — Al-Qafila System
+# Al-Qafila Web Demo | واجهة القافلة التجريبية
 
-A sophisticated Arabic RTL marketing landing page for **Al-Qafila System**, a digital sovereignty and specialized AI services company based in Damascus, Syria.
+واجهة عربية باتجاه RTL لمشروع القافلة. تعرض صفحة تعريفية ونموذجًا لحساب خط أساس تقديري للوقت ولوحة اجتماعية تجريبية. الواجهة ليست خدمة ذكاء اصطناعي أو إدارة شبكات اجتماعية متصلة.
 
-## Key Technologies
+## الوظائف الحالية
 
-- **TanStack Start** (React 19, SSR)
-- **Tailwind CSS v4** (Vite plugin)
-- **Netlify Forms** for lead capture
-- **Google Fonts** — Cairo & Tajawal (Arabic typefaces)
-- **FontAwesome 6** for iconography
+- صفحة تعريفية تربط إلى مستودعات المعمارية والخدمة وتعرض حالة كل مكوّن.
+- تقدير محلي لقيمة ساعات الهدر المدخلة؛ لا يحسب عائدًا استثماريًا ولا يعد بتوفير.
+- محادثة توضيحية بردود ثابتة داخل المتصفح، دون استدعاء نموذج أو حفظ للمحادثة.
+- لوحة اجتماعية تعرض أمثلة ثابتة، ولا تنشر محتوى أو تجلب تحليلات أو تتصل بحسابات خارجية.
+- تجربة بوابة قرار محلية تحمّل fixtures من API وتعرض قرارات `allow` أو `hold` وأسباب الحجب وإيصال البصمة؛ لا تمثل هذه الواجهة خدمة إنتاج أو تخزينًا للأحداث.
+- نموذج تواصل مهيأ لـNetlify Forms. يحتاج استقبال الطلبات إلى نشر Netlify وإعداد النموذج، ولا يعالج الإرسال محليًا.
 
-## Features
+## التقنية
 
-- Full Arabic RTL layout with custom dark gold theme
-- Interactive ROI calculator (client-side React state)
-- Simulated AI sales agent chatbot with predefined responses
-- Lead capture form via Netlify Forms (AJAX submission, no page reload)
-- Responsive design for mobile and desktop
+TanStack Start، React 19، TypeScript، Vite، وTailwind CSS v4. يستخدم التطبيق خطوط Cairo وTajawal وأيقونات Font Awesome من مصادر خارجية.
 
-## Running Locally
+## تشغيل الواجهة منفردة
+
+يتطلب Node.js وnpm:
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Then open [http://localhost:3000](http://localhost:3000).
+يفتح خادم التطوير على `http://localhost:3000`. لبناء نسخة الإنتاج:
 
-> Note: Netlify Forms submissions require a live Netlify deployment. Local form submissions will not be processed.
+```bash
+npm run build
+```
 
-## Deployment
+## تشغيل MVP المحلي المتكامل
 
-Push to your connected Git repository. Netlify will automatically build and deploy.
+يتطلب أن تكون المستودعات الثلاثة أشقاء في مجلد مساحة عمل واحد: `alqafila` و`AlQFILA` و`qafila-systems-architecture`. يتطلب المسار Node.js/npm وPython 3.12 و`curl`. أنشئ بيئة Python وثبّت اعتماديات API مرة واحدة، ثم ثبّت اعتماديات الواجهة وشغّل المشغّل:
+
+```bash
+cd ../AlQFILA
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-dev.txt
+cd ../alqafila
+npm ci
+./scripts/run-local-mvp.sh
+```
+
+يفتح المشغّل API على `127.0.0.1:8000` والواجهة على `127.0.0.1:3000`، ويضبط `QAFILA_GATE_ROOT` إلى checkout البوابة المحلي، ويهيئ Vite proxy لمسار `/api` إلى API أثناء التطوير فقط. يعطّل المشغّل محاكي Netlify Edge Functions غير المستخدم في هذا المسار؛ لا يغيّر ذلك إعداد البناء أو النشر. أوقف الخادمين بـCtrl-C. يمكن اختيار Python عبر `PYTHON` وتغيير المنافذ عبر `QAFILA_API_PORT` و`QAFILA_WEB_PORT`؛ إذا تغيّر منفذ API فعيّن `QAFILA_API_URL` إلى العنوان المقابل أيضًا. مصدر البوابة يقرأ ملفات السياسة والـfixtures من القرص؛ لا تُخزّن الأحداث ولا تُجرى كتابة أو اتصالات خارجية. هذا مسار dry-run محلي وليس نشرًا أو إعداد إنتاج.
+
+## الفهرسة والنشر
+
+تتضمن الصفحة الرئيسية عنوانًا ووصفًا عربيًا وبيانات مشاركة Open Graph وTwitter. لا يضبط المستودع عنوان نطاق عامًّا، لذلك لا يعرّف canonical أو `og:url` أو sitemap بعناوين مخمّنة. صفحة لوحة التواصل موسومة `noindex` لأنها نموذج ثابت وليست لوحة تشغيل.
+
+يتطلب النشر ربط المشروع ببيئة Netlify ومراجعة إعدادات النموذج والنطاق قبل الإعلان عن استقبال الطلبات.
